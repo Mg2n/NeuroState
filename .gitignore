@@ -21,3 +21,8 @@ submission/*_draft.pdf
 
 # External EEG cohorts and manifests (health data: never commit)
 data/
+
+# LaTeX build files
+submission/latex/*.aux
+submission/latex/*.log
+submission/latex/*.out
