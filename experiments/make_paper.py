@@ -240,8 +240,8 @@ def main():
 
     P = Paper()
     P.p("Do EEG Microstates Improve EEGNet? A Preregistered Subject-Wise Comparison for Alzheimer's Disease Classification", "paper title")
-    P.p("[[Team Leader Name, Student ID]], [[Team Member 2 Name, Student ID]], [[Team Member 3 Name, Student ID]]", "Author")
-    P.p("[[Department, University, City, Country. Group No.]]", "Author")
+    P.p("Nawaf Mohammed Alghamdi (Leader, 2240007352), Mohammed Saeed Alamodi (2240009007)\nAbdulaziz Khaled Alhassan (2240006848), Maan Abdullah Alghamdi (2240001433)\nJaber Saleh Alsaikhan (2240006539)", "Author").paragraph_format.space_after = Pt(2)
+    P.p("College of Computer Science and IT, Imam Abdulrahman Bin Faisal University, Dammam, Saudi Arabia\nARTI 402: Deep Learning", "Author").paragraph_format.space_before = Pt(0)
     P.columns(2)
 
     P.p(f"Abstract—Resting-state EEG is a low-cost signal for research on Alzheimer's disease (AD), but deep learning results are often inflated by evaluation that lets the same person appear in training and test data. We asked whether EEG microstate information improves a compact raw-EEG network, EEGNet, under strict subject-wise evaluation. We compared EEGNet, a 24-feature microstate baseline, a new hybrid network with an added microstate branch, and a decision-level fusion of EEGNet and the baseline on 65 subjects (36 AD, 29 healthy controls) from the public ds004504 dataset. After exploratory work, we fixed three models and the analysis in advance and tested them on new cross-validation splits. Balanced accuracy was {ba(F)} for late fusion, {ba(E)} for the EEGNet ensemble and {ba(H)} for the hybrid ensemble. No preregistered comparison was significant on a corrected resampled t-test (hybrid vs EEGNet {d(H, E):+.3f}, p = {pv(H, E):.2f}; fusion vs EEGNet {d(F, E):+.3f}, p = {pv(F, E):.2f}). Putting microstates inside the network gave no measurable gain. A random window split raised EEGNet balanced accuracy from {t5m('eegnet'):.3f} (subject-wise, same run) to {leak['balanced_accuracy']:.3f}, showing the size of subject leakage. Testing of the fixed models on new, independent data is in progress; no results from it are reported here. This work is research only and is not a diagnostic test.", "Abstract")
@@ -312,7 +312,7 @@ def main():
     P.columns(2)
     P.h2("Microstate Maps and Features")
     P.p(f"Figs. 5 and 6 and Table VI describe the maps and the AD vs HC differences. Group maps here were fitted on all AD and HC subjects, for validation and description only; classification refits maps on each training fold. The state labels are provisional matches. With these unsmoothed labels, AD subjects showed longer states and lower occurrence on average. With a {min_seg}-sample ({min_ms:.0f} ms) minimum-segment rule, the mean visit becomes {ad_sm:.0f} ms in AD vs {hc_sm:.0f} ms in HC (maps from the training folds), so the direction of the duration difference reverses. These group differences are descriptive and do not by themselves show that microstates improve classification.")
-    P.figure("fig5_microstate_maps", f"Group microstate maps vs Koenig 2002 (GEV {gmaps['gev']:.2f}). Polarity aligned for display.")
+    P.figure("fig5_microstate_maps", f"Group microstate maps vs Koenig 2002 (GEV {gmaps['gev']:.2f}). Polarity aligned for display.", width=3.0)
     P.new_page(1)
     P.figure("fig6_microstate_features", "Microstate features for AD and HC subjects. Each point is one subject.", wide=True)
     P.table("table6_microstate_features", f"AD vs HC microstate features on unsmoothed labels (descriptive). Mean ± SD; p = two-sided Mann-Whitney U, uncorrected for the 12 tests. Longer AD durations hold for these labels; with a {min_seg}-sample ({min_ms:.0f} ms) minimum-segment rule, the mean visit is {ad_sm:.0f} ms in AD vs {hc_sm:.0f} ms in HC, so the direction reverses", [0.55, 0.8, 0.8, 0.55, 0.8, 0.8, 0.55, 0.8, 0.8, 0.55])
